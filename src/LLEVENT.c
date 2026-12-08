@@ -1,19 +1,21 @@
 /*
  * C
  *
- * Copyright 2025 MicroEJ Corp. All rights reserved.
+ * Copyright 2023-2026 MicroEJ Corp. All rights reserved.
  * Use of this source code is governed by a BSD-style license that can be found with this software.
+ *
+ * Build: 7E4D1F7C
  */
 
 /**
  * @file
  * @brief LLEVENT implementation over OSAL.
  * @author MicroEJ Developer Team
- * @version 1.0.0
+ * @version 2.0.0
  */
 
-#include <LLEVENT.h>
-#include <LLEVENT_impl.h>
+#include "LLEVENT.h"
+#include "LLEVENT_impl.h"
 
 // -----------------------------------------------------------------------------
 // Macros and Defines
@@ -35,7 +37,7 @@ int32_t LLEVENT_offerEvent(int32_t type, int32_t data) {
 
 	if (check_parameters) {
 		// Try to offer the event.
-		event_sent = LLEVENT_IMPL_offer_event(type, data);
+		event_sent = ((jboolean)JTRUE == LLEVENT_IMPL_offer_event(type, data));
 	}
 
 	// Set the status to return.
@@ -60,7 +62,8 @@ int32_t LLEVENT_offerExtendedEvent(int32_t type, void *data, int32_t data_length
 
 	if (check_parameters) {
 		// Try to offer the extended event.
-		event_sent = LLEVENT_IMPL_offer_extended_event(type, data, data_length);
+		// cppcheck-suppress [misra-c2012-11.5]: LLEVENT.h gives the data as void *, LLEVENT_impl.h as jbyte *.
+		event_sent = ((jboolean)JTRUE == LLEVENT_IMPL_offer_extended_event(type, (jbyte *)data, data_length));
 	}
 
 	// Set the status to return.

@@ -1,2 +1,10 @@
-target~
+### Gradle ###
+.gradle/
+build/
+
+### Cppcheck ###
+# The reports of a local run of the analysis.
+/cppcheck-report/
 /cppcheck/html-report
+/cppcheck/report.xml
+/cppcheck/unverified.txt
